@@ -1,12 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="My first HTML learning project">
+    <meta name="description" content="Learn HTML, CSS and JavaScript with RZX FreeCodeCamp">
     <title>RZX FreeCodeCamp</title>
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -19,26 +19,26 @@
         <section class="hero">
             <h2>Hello, World! 👋</h2>
             <p>I am learning HTML, CSS and JavaScript.</p>
-            <button onclick="showMessage()">Click Me</button>
-            <p id="message"></p>
+            <button id="messageButton" type="button">Show Message</button>
+            <p id="message" aria-live="polite"></p>
         </section>
 
         <section class="about">
             <h2>About This Project</h2>
-            <p>This is my first website built with HTML.</p>
+            <p>This is my first website built with HTML, CSS and JavaScript.</p>
+        </section>
+
+        <section class="about">
+            <h2>JavaScript Practice</h2>
+            <p>Click the button to count your practice clicks.</p>
+            <button id="countButton" type="button">Practice Click</button>
+            <p>Practice count: <strong id="clickCount" aria-live="polite">0</strong></p>
         </section>
     </main>
 
     <footer>
         <p>&copy; 2026 RZX FreeCodeCamp. All rights reserved.</p>
     </footer>
-
-    <script>
-        function showMessage() {
-            document.getElementById("message").textContent =
-                "Congratulations! Your first JavaScript works!";
-        }
-    </script>
 
 </body>
 </html>
