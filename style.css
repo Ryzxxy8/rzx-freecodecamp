@@ -1,4 +1,3 @@
-
 /* RZX FreeCodeCamp - Main Styles */
 
 * {
@@ -12,6 +11,7 @@ body {
     background: #0f172a;
     color: #f8fafc;
     line-height: 1.6;
+    transition: background 0.25s ease, color 0.25s ease;
 }
 
 header {
@@ -28,6 +28,21 @@ header h1 {
 header p {
     font-size: 17px;
     color: #e0e7ff;
+}
+
+.header-tools {
+    margin-top: 25px;
+}
+
+.header-tools .clock-label {
+    font-size: 14px;
+}
+
+#liveClock {
+    display: block;
+    margin: 4px 0 12px;
+    font-size: 24px;
+    font-weight: bold;
 }
 
 main {
@@ -67,6 +82,28 @@ button:hover {
     background: #1d4ed8;
 }
 
+button:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+}
+
+.counter-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.secondary-button,
+#themeButton {
+    background: #475569;
+}
+
+.secondary-button:hover,
+#themeButton:hover {
+    background: #334155;
+}
+
 #message {
     margin-top: 20px;
     color: #4ade80;
@@ -80,6 +117,23 @@ footer {
     color: #94a3b8;
 }
 
+/* Light theme */
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode .hero,
+body.light-mode .about {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode footer {
+    background: #e2e8f0;
+    color: #334155;
+}
+
 @media (max-width: 600px) {
     header h1 {
         font-size: 27px;
@@ -88,5 +142,10 @@ footer {
     .hero,
     .about {
         padding: 25px 15px;
+    }
+
+    .counter-controls {
+        flex-direction: column;
+        align-items: center;
     }
 }
