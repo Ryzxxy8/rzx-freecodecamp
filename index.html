@@ -13,6 +13,11 @@
     <header>
         <h1>Welcome to RZX FreeCodeCamp</h1>
         <p>My Web Development Journey Starts Here.</p>
+        <div class="header-tools">
+            <p class="clock-label">Current time</p>
+            <time id="liveClock" aria-live="off">Loading...</time>
+            <button id="themeButton" type="button" aria-pressed="false">Switch to Light Mode</button>
+        </div>
     </header>
 
     <main>
@@ -31,7 +36,10 @@
         <section class="about">
             <h2>JavaScript Practice</h2>
             <p>Click the button to count your practice clicks.</p>
-            <button id="countButton" type="button">Practice Click</button>
+            <div class="counter-controls">
+                <button id="countButton" type="button">Practice Click</button>
+                <button id="resetButton" class="secondary-button" type="button">Reset Counter</button>
+            </div>
             <p>Practice count: <strong id="clickCount" aria-live="polite">0</strong></p>
         </section>
     </main>
