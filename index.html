@@ -9,41 +9,34 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>RZX FreeCodeCamp</h1><p>Learn something new. Build something real.</p></div>
-      <div class="header-tools"><time id="liveClock" aria-label="Current time">Loading...</time><button id="themeButton" class="secondary" type="button" aria-pressed="false">Switch to Light Mode</button></div>
+<header class="site-header"><div class="header-inner">
+  <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>RZX FreeCodeCamp</h1><p>Learn something new. Build something real.</p></div>
+  <div class="header-tools"><time id="liveClock">Loading...</time><button id="themeButton" class="secondary" type="button" aria-pressed="false">Switch to Light Mode</button></div>
+</div></header>
+<main class="dashboard">
+  <section class="welcome-panel"><div><p class="eyebrow">LEARNING DASHBOARD</p><h2>Welcome back, learner! 👋</h2><p>Small steps every day lead to big progress.</p></div>
+    <div class="goal-card"><span class="muted">DAILY LEARNING GOAL</span><strong id="goalStatus">Not completed yet</strong><button id="goalButton" type="button">Complete today's goal</button><p id="streakText" class="muted">Study streak: 0 days</p></div>
+  </section>
+  <section><div class="section-heading"><div><p class="eyebrow">YOUR SUMMARY</p><h2>Learning Overview</h2></div></div>
+    <div class="stats-grid">
+      <article class="stat-card"><span class="muted">Overall progress</span><strong id="overallPercent">0%</strong><div class="progress-track"><div id="overallProgress" class="progress-fill" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></article>
+      <article class="stat-card"><span class="muted">Lessons completed</span><strong id="completedLessons">0 / 20</strong><p class="muted">Across all courses</p></article>
+      <article class="stat-card"><span class="muted">Courses started</span><strong id="coursesInProgress">0</strong><p class="muted">Courses you've started</p></article>
     </div>
-  </header>
-  <main class="dashboard">
-    <section class="welcome-panel">
-      <div><p class="eyebrow">LEARNING DASHBOARD</p><h2>Welcome back, learner! 👋</h2><p>Small steps every day lead to big progress.</p></div>
-      <div class="goal-card"><span class="muted">DAILY LEARNING GOAL</span><strong id="goalStatus">Not completed yet</strong><button id="goalButton" type="button">Complete today's goal</button><p id="streakText" class="muted">Study streak: 0 days</p></div>
-    </section>
-    <section>
-      <div class="section-heading"><div><p class="eyebrow">YOUR SUMMARY</p><h2>Learning Overview</h2></div></div>
-      <div class="stats-grid">
-        <article class="stat-card"><span class="muted">Overall progress</span><strong id="overallPercent">0%</strong><div class="progress-track"><div id="overallProgress" class="progress-fill" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div></article>
-        <article class="stat-card"><span class="muted">Lessons completed</span><strong id="completedLessons">0 / 20</strong><p class="muted">Across all courses</p></article>
-        <article class="stat-card"><span class="muted">Courses started</span><strong id="coursesInProgress">0</strong><p class="muted">Courses you've started</p></article>
-      </div>
-    </section>
-    <section>
-      <div class="section-heading"><div><p class="eyebrow">KEEP BUILDING</p><h2>My Courses</h2></div><p class="muted">Tick lessons as you complete them.</p></div>
-      <div class="course-grid">
-        <article class="course-card" data-course="html"><div class="course-icon html-icon">H</div><h3>HTML Fundamentals</h3><p class="muted">Structure the web</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
-          <label><input type="checkbox" data-lesson="html-1"> HTML document structure</label><label><input type="checkbox" data-lesson="html-2"> Headings and paragraphs</label><label><input type="checkbox" data-lesson="html-3"> Links and images</label><label><input type="checkbox" data-lesson="html-4"> Lists and tables</label><label><input type="checkbox" data-lesson="html-5"> Forms and semantic HTML</label></div></article>
-        <article class="course-card" data-course="css"><div class="course-icon css-icon">C</div><h3>CSS Fundamentals</h3><p class="muted">Design beautiful pages</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
-          <label><input type="checkbox" data-lesson="css-1"> CSS selectors</label><label><input type="checkbox" data-lesson="css-2"> Colors and typography</label><label><input type="checkbox" data-lesson="css-3"> Box model</label><label><input type="checkbox" data-lesson="css-4"> Flexbox and Grid</label><label><input type="checkbox" data-lesson="css-5"> Responsive design</label></div></article>
-        <article class="course-card" data-course="javascript"><div class="course-icon js-icon">JS</div><h3>JavaScript Basics</h3><p class="muted">Make pages interactive</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
-          <label><input type="checkbox" data-lesson="javascript-1"> Variables and values</label><label><input type="checkbox" data-lesson="javascript-2"> Operators and conditions</label><label><input type="checkbox" data-lesson="javascript-3"> Functions</label><label><input type="checkbox" data-lesson="javascript-4"> Arrays and loops</label><label><input type="checkbox" data-lesson="javascript-5"> DOM events</label></div></article>
-        <article class="course-card" data-course="python"><div class="course-icon python-icon">Py</div><h3>Python Fundamentals</h3><p class="muted">Start programming with Python</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
-          <label><input type="checkbox" data-lesson="python-1"> Python basics and print</label><label><input type="checkbox" data-lesson="python-2"> Variables and data types</label><label><input type="checkbox" data-lesson="python-3"> Operators</label><label><input type="checkbox" data-lesson="python-4"> Conditions and loops</label><label><input type="checkbox" data-lesson="python-5"> Functions</label></div></article>
-      </div>
-    </section>
-    <section class="activity-panel"><div class="section-heading"><div><p class="eyebrow">RECENT UPDATES</p><h2>Learning Activity</h2></div></div><ul id="activityList" class="activity-list"><li class="empty-activity">Your completed lessons will appear here.</li></ul></section>
-    <section class="practice-panel"><p class="eyebrow">JAVASCRIPT PLAYGROUND</p><h2>Practice Zone</h2><p>Try the buttons to practise JavaScript events.</p><div class="practice-actions"><button id="messageButton" type="button">Show Message</button><button id="countButton" type="button">Practice Click</button><button id="resetButton" class="secondary" type="button">Reset Counter</button></div><p id="message" aria-live="polite"></p><p>Practice clicks: <strong id="clickCount">0</strong></p></section>
-  </main>
-  <footer><p>&copy; 2026 RZX FreeCodeCamp. Keep learning, keep creating.</p></footer>
-</body>
-</html>
+  </section>
+  <section><div class="section-heading"><div><p class="eyebrow">KEEP BUILDING</p><h2>My Courses</h2></div><p class="muted">Tick lessons as you complete them.</p></div>
+    <div class="course-grid">
+      <article class="course-card" data-course="html"><div class="course-icon html-icon">H</div><h3>HTML Fundamentals</h3><p class="muted">Structure the web</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
+        <label><input type="checkbox" data-lesson="html-1"> HTML document structure</label><label><input type="checkbox" data-lesson="html-2"> Headings and paragraphs</label><label><input type="checkbox" data-lesson="html-3"> Links and images</label><label><input type="checkbox" data-lesson="html-4"> Lists and tables</label><label><input type="checkbox" data-lesson="html-5"> Forms and semantic HTML</label></div></article>
+      <article class="course-card" data-course="css"><div class="course-icon css-icon">C</div><h3>CSS Fundamentals</h3><p class="muted">Design beautiful pages</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
+        <label><input type="checkbox" data-lesson="css-1"> CSS selectors</label><label><input type="checkbox" data-lesson="css-2"> Colors and typography</label><label><input type="checkbox" data-lesson="css-3"> Box model</label><label><input type="checkbox" data-lesson="css-4"> Flexbox and Grid</label><label><input type="checkbox" data-lesson="css-5"> Responsive design</label></div></article>
+      <article class="course-card" data-course="javascript"><div class="course-icon js-icon">JS</div><h3>JavaScript Basics</h3><p class="muted">Make pages interactive</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
+        <label><input type="checkbox" data-lesson="javascript-1"> Variables and values</label><label><input type="checkbox" data-lesson="javascript-2"> Operators and conditions</label><label><input type="checkbox" data-lesson="javascript-3"> Functions</label><label><input type="checkbox" data-lesson="javascript-4"> Arrays and loops</label><label><input type="checkbox" data-lesson="javascript-5"> DOM events</label></div></article>
+      <article class="course-card" data-course="python"><div class="course-icon python-icon">Py</div><h3>Python Fundamentals</h3><p class="muted">Start programming with Python</p><div class="course-progress"><span data-progress-label>0 of 5 lessons</span><span data-percent>0%</span></div><div class="progress-track"><div class="progress-fill" data-progress></div></div><div class="lesson-list">
+        <label><input type="checkbox" data-lesson="python-1"> Python basics and print</label><label><input type="checkbox" data-lesson="python-2"> Variables and data types</label><label><input type="checkbox" data-lesson="python-3"> Operators</label><label><input type="checkbox" data-lesson="python-4"> Conditions and loops</label><label><input type="checkbox" data-lesson="python-5"> Functions</label></div></article>
+    </div>
+  </section>
+  <section class="activity-panel"><div class="section-heading"><div><p class="eyebrow">RECENT UPDATES</p><h2>Learning Activity</h2></div></div><ul id="activityList" class="activity-list"><li class="empty-activity">Your completed lessons will appear here.</li></ul></section>
+  <section class="practice-panel"><p class="eyebrow">JAVASCRIPT PLAYGROUND</p><h2>Practice Zone</h2><p>Try the buttons to practise JavaScript events.</p><div class="practice-actions"><button id="messageButton" type="button">Show Message</button><button id="countButton" type="button">Practice Click</button><button id="resetButton" class="secondary" type="button">Reset Counter</button></div><p id="message" aria-live="polite"></p><p>Practice clicks: <strong id="clickCount">0</strong></p></section>
+</main><footer><p>&copy; 2026 RZX FreeCodeCamp. Keep learning, keep creating.</p></footer>
+</body></html>
