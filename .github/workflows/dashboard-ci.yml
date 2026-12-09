@@ -1,0 +1,28 @@
+name: Dashboard CI
+
+on:
+  push:
+    branches:
+      - feature/learning-dashboard-2026-12
+  pull_request:
+    branches:
+      - feature/learning-dashboard-2026-12
+
+permissions:
+  contents: read
+
+jobs:
+  validate-dashboard:
+    name: Validate dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Validate dashboard structure
+        run: node scripts/validate-dashboard.mjs
