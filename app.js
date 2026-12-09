@@ -1,53 +1,22 @@
-// RZX FreeCodeCamp - JavaScript Level 2
-
-const messageButton = document.getElementById("messageButton");
-const message = document.getElementById("message");
-const countButton = document.getElementById("countButton");
-const resetButton = document.getElementById("resetButton");
-const clickCount = document.getElementById("clickCount");
-const themeButton = document.getElementById("themeButton");
-const liveClock = document.getElementById("liveClock");
-
-let practiceCount = 0;
-
-// Show a message when the first button is clicked.
-messageButton.addEventListener("click", () => {
-    message.textContent = "Congratulations! Your first JavaScript works!";
-});
-
-// Increase the practice counter.
-countButton.addEventListener("click", () => {
-    practiceCount += 1;
-    clickCount.textContent = practiceCount;
-});
-
-// Reset the counter to zero.
-resetButton.addEventListener("click", () => {
-    practiceCount = 0;
-    clickCount.textContent = practiceCount;
-});
-
-// Switch between dark mode and light mode.
-themeButton.addEventListener("click", () => {
-    const isLightMode = document.body.classList.toggle("light-mode");
-
-    themeButton.textContent = isLightMode
-        ? "Switch to Dark Mode"
-        : "Switch to Light Mode";
-
-    themeButton.setAttribute("aria-pressed", String(isLightMode));
-});
-
-// Display the current time and update it every second.
-function updateClock() {
-    const now = new Date();
-
-    liveClock.textContent = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-    });
-}
-
-updateClock();
-setInterval(updateClock, 1000);
+"use strict";
+const STORAGE_KEY="rzx-freecodecamp-dashboard-v1";
+const COURSE_NAMES={html:"HTML Fundamentals",css:"CSS Fundamentals",javascript:"JavaScript Basics",python:"Python Fundamentals"};
+const LESSONS_PER_COURSE=5;
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+function loadState(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");return{completed:Array.isArray(data.completed)?data.completed.filter(x=>typeof x==="string"):[],activity:Array.isArray(data.activity)?data.activity.slice(0,6):[],goalDates:Array.isArray(data.goalDates)?data.goalDates.filter(x=>typeof x==="string"):[]};}catch{return{completed:[],activity:[],goalDates:[]};}}
+let state=loadState(),practiceCount=0;
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{announce("Could not save progress. Check your browser storage settings.");}}
+function announce(text){$("#message").textContent=text;}
+function dateKey(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");}
+function updateGoal(){const today=dateKey(),done=state.goalDates.includes(today);$("#goalStatus").textContent=done?"Today's goal completed ✓":"Not completed yet";$("#goalButton").textContent=done?"Goal completed":"Complete today's goal";$("#goalButton").disabled=done;let streak=0,cursor=new Date();while(state.goalDates.includes(dateKey(cursor))){streak++;cursor.setDate(cursor.getDate()-1);}$("#streakText").textContent="Study streak: "+streak+(streak===1?" day":" days");}
+function renderActivity(){const list=$("#activityList");list.replaceChildren();if(!state.activity.length){const li=document.createElement("li");li.className="empty-activity";li.textContent="Your completed lessons will appear here.";list.append(li);return;}state.activity.forEach(item=>{const li=document.createElement("li"),date=new Date(item.at);li.textContent=item.title+" — "+(Number.isNaN(date.getTime())?"Recently":date.toLocaleString());list.append(li);});}
+function updateDashboard(){const total=Object.keys(COURSE_NAMES).length*LESSONS_PER_COURSE,done=state.completed.length,percent=Math.round(done/total*100);$("#overallPercent").textContent=percent+"%";$("#completedLessons").textContent=done+" / "+total;$("#overallProgress").style.width=percent+"%";$("#overallProgress").setAttribute("aria-valuenow",String(percent));let started=0;Object.keys(COURSE_NAMES).forEach(course=>{const count=state.completed.filter(id=>id.startsWith(course+"-")).length;if(count)started++;const card=$('[data-course="'+course+'"]');card.querySelector("[data-progress-label]").textContent=count+" of "+LESSONS_PER_COURSE+" lessons";card.querySelector("[data-percent]").textContent=Math.round(count/LESSONS_PER_COURSE*100)+"%";card.querySelector("[data-progress]").style.width=count/LESSONS_PER_COURSE*100+"%";});$("#coursesInProgress").textContent=String(started);$$("[data-lesson]").forEach(input=>{input.checked=state.completed.includes(input.dataset.lesson);});renderActivity();updateGoal();}
+$$("[data-lesson]").forEach(input=>input.addEventListener("change",()=>{const id=input.dataset.lesson,title=input.parentElement.textContent.trim();if(input.checked&&!state.completed.includes(id)){state.completed.push(id);state.activity.unshift({title:COURSE_NAMES[id.split("-")[0]]+": "+title,at:new Date().toISOString()});}else{state.completed=state.completed.filter(x=>x!==id);state.activity.unshift({title:"Reopened: "+title,at:new Date().toISOString()});}state.activity=state.activity.slice(0,6);saveState();updateDashboard();}));
+$("#goalButton").addEventListener("click",()=>{const today=dateKey();if(!state.goalDates.includes(today)){state.goalDates.push(today);state.goalDates.sort();saveState();updateGoal();}});
+$("#themeButton").addEventListener("click",()=>{const light=document.body.classList.toggle("light-mode");$("#themeButton").textContent=light?"Switch to Dark Mode":"Switch to Light Mode";$("#themeButton").setAttribute("aria-pressed",String(light));});
+$("#messageButton").addEventListener("click",()=>announce("Great work! Your JavaScript is running."));
+$("#countButton").addEventListener("click",()=>{$("#clickCount").textContent=String(++practiceCount);});
+$("#resetButton").addEventListener("click",()=>{practiceCount=0;$("#clickCount").textContent="0";});
+function updateClock(){$("#liveClock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+updateClock();setInterval(updateClock,1000);updateDashboard();
