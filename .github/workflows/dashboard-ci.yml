@@ -12,6 +12,7 @@ on:
       - main
       - feature/learning-dashboard-2026-12
       - fix/dashboard-hardening-2026-12
+      - fix/dashboard-light-theme-contrast-2026-12
       - feature/accessibility-wcag-qa-2026-12
 
 permissions:
