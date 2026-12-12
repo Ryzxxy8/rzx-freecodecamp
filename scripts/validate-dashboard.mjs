@@ -50,3 +50,19 @@ console.log("- Required HTML/JS element IDs: " + requiredIds.length);
 console.log("- Unique lesson checkboxes: " + lessonIds.length);
 console.log("- Course cards: 4");
 console.log("- Data validation, accessibility, theme contrast and CI coverage: present");
+
+
+assert.match(html, /class="skip-link" href="#mainContent"/, "A skip link must target main content");
+assert.match(html, /<main id="mainContent"/, "Main content must provide the skip-link target");
+assert.match(html, /aria-labelledby="welcomeHeading"/, "Welcome section must have an accessible name");
+assert.match(html, /id="welcomeHeading"/, "Welcome heading must exist");
+assert.equal((html.match(/<label><input type="checkbox"/g) || []).length, 20, "All 20 lessons must use associated labels");
+assert.match(css, /\.lesson-list label\s*\{[^}]*min-height:\s*44px/s, "Lesson labels must provide at least 44px target height");
+assert.match(css, /\.lesson-list input\s*\{[^}]*width:\s*20px/s, "Checkbox control must be at least 20px wide");
+assert.match(css, /\.lesson-list label:focus-within/, "Lesson labels must show keyboard focus");
+assert.match(css, /\.skip-link:focus/, "Skip link must become visible on focus");
+assert.match(css, /button\s*\{[^}]*min-height:\s*44px/s, "Buttons must provide at least 44px target height");
+assert.ok(workflow.includes("node scripts/test-accessibility.mjs"), "CI must run accessibility tests");
+
+console.log("- Skip navigation, named section, touch targets and focus visibility: present");
+console.log("- WCAG AA contrast test: included");
