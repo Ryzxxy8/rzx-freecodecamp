@@ -8,14 +8,15 @@ function readDeclarations(selectorPattern, theme) {
   const match = css.match(selectorPattern);
   assert.ok(match, "Missing " + theme + " theme color declarations");
   return Object.fromEntries(
-    [...match[1].matchAll(/(--[a-z-]+)\s*:\s*(#[0-9a-f]{6})/gi)]
+    [...match[1].matchAll(/(--[a-z-]+)\s*:\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/gi)]
       .map(([, name, value]) => [name, value])
   );
 }
 
 function luminance(hex) {
-  assert.match(hex, /^#[0-9a-f]{6}$/i, "Expected six-digit hex color: " + hex);
-  const channels = [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
+  assert.match(hex, /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i, "Expected three- or six-digit hex color: " + hex);
+  const normalized = hex.length === 4 ? "#" + [...hex.slice(1)].map(char => char + char).join("") : hex;
+  const channels = [1, 3, 5].map(index => parseInt(normalized.slice(index, index + 2), 16) / 255);
   const linear = channels.map(channel =>
     channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
   );
@@ -54,19 +55,19 @@ for (const surface of ["--page", "--panel"]) {
   checkPair("Dark accent text on " + surface, token(dark, "--blue", "Dark"), token(dark, surface, "Dark"));
 }
 
-const eyebrow = css.match(/body\.light-mode\s+\.dashboard\s+\.eyebrow\s*\{[^}]*color\s*:\s*(#[0-9a-f]{6})/i);
+const eyebrow = css.match(/body\.light-mode\s+\.dashboard\s+\.eyebrow\s*\{[^}]*color\s*:\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/i);
 assert.ok(eyebrow, "Light-theme dashboard eyebrow color must be declared in CSS");
 for (const surface of surfaces) {
   checkPair("Light eyebrow on " + surface, eyebrow[1], token(light, surface, "Light"));
 }
 
-const headerText = css.match(/\.site-header\s+p\s*\{[^}]*color\s*:\s*(#[0-9a-f]{6})/i);
-const headerBackground = css.match(/\.site-header\s*\{[^}]*background\s*:\s*linear-gradient\([^,]+,\s*(#[0-9a-f]{6})/i);
+const headerText = css.match(/\.site-header\s+p\s*\{[^}]*color\s*:\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/i);
+const headerBackground = css.match(/\.site-header\s*\{[^}]*background\s*:\s*linear-gradient\([^,]+,\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/i);
 assert.ok(headerText && headerBackground, "Header text and gradient start colors must be declared");
 checkPair("Header supporting text on gradient start", headerText[1], headerBackground[1]);
 
-const skipText = css.match(/\.skip-link\s*\{[^}]*color\s*:\s*(#[0-9a-f]{6})/i);
-const skipBackground = css.match(/\.skip-link\s*\{[^}]*background\s*:\s*(#[0-9a-f]{6})/i);
+const skipText = css.match(/\.skip-link\s*\{[^}]*color\s*:\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/i);
+const skipBackground = css.match(/\.skip-link\s*\{[^}]*background\s*:\s*(#[0-9a-f]{3}(?:[0-9a-f]{3})?)/i);
 assert.ok(skipText && skipBackground, "Skip-link foreground and background colors must be declared");
 checkPair("Skip-link text", skipText[1], skipBackground[1]);
 
