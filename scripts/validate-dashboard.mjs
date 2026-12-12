@@ -32,6 +32,7 @@ for (const course of ["html", "css", "javascript", "python"]) {
 
 assert.match(css, /@media\s*\(max-width:\s*700px\)/, "Missing mobile responsive breakpoint");
 assert.match(css, /body\.light-mode/, "Missing light theme styles");
+assert.match(css, /body\.light-mode \.dashboard \.eyebrow\{color:#1d4ed8\}/, "Dashboard eyebrow text must use a higher-contrast color in light theme");
 assert.match(css, /\.site-header h1\{color:#edf4ff\}/, "Header text must retain contrast in light mode");
 assert.match(js, /VALID_LESSON_IDS/, "Progress must be limited to known lesson IDs");
 assert.match(js, /isValidDateKey/, "Stored goal dates must be validated");
