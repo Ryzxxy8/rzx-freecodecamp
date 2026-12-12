@@ -32,7 +32,9 @@ node scripts/test-dashboard-runtime.mjs
 node scripts/test-accessibility.mjs
 ```
 
-The accessibility test suite calculates eight WCAG AA normal-text contrast pairs and checks for skip-link visibility, focus styles, live-region markup and minimum touch-target dimensions. These are source-level checks; they do not replace a full assistive-technology audit or real-browser keyboard testing. The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization. Real mobile-browser testing is still recommended.
+The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization.
+
+The accessibility test suite calculates eight WCAG AA normal-text contrast pairs and checks skip-link visibility, focus styles, live-region markup and minimum touch-target dimensions. These are source-level checks; they do not replace a full assistive-technology audit or real-browser keyboard testing. Real mobile-browser testing is still recommended.
 
 GitHub Actions runs syntax, dashboard validation, runtime and accessibility checks on pushes to the dashboard branches and on pull requests targeting the configured dashboard branches, including `main`.
 
