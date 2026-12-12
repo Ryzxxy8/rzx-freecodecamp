@@ -6,11 +6,13 @@ on:
       - feature/learning-dashboard-2026-12
       - fix/dashboard-hardening-2026-12
       - fix/dashboard-light-theme-contrast-2026-12
+      - feature/accessibility-wcag-qa-2026-12
   pull_request:
     branches:
       - main
       - feature/learning-dashboard-2026-12
       - fix/dashboard-hardening-2026-12
+      - feature/accessibility-wcag-qa-2026-12
 
 permissions:
   contents: read
@@ -32,3 +34,5 @@ jobs:
         run: node scripts/validate-dashboard.mjs
       - name: Test dashboard runtime behavior
         run: node scripts/test-dashboard-runtime.mjs
+      - name: Test accessibility and WCAG AA contrast
+        run: node scripts/test-accessibility.mjs
