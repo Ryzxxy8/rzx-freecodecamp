@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - feature/learning-dashboard-2026-12
+      - fix/dashboard-hardening-2026-12
   pull_request:
     branches:
+      - main
       - feature/learning-dashboard-2026-12
 
 permissions:
@@ -24,5 +26,5 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
-      - name: Validate dashboard structure
+      - name: Validate dashboard structure and data rules
         run: node scripts/validate-dashboard.mjs
