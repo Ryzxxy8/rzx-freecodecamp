@@ -217,7 +217,6 @@ function initializeDashboard() {
     return false;
   }
 
-  $("[data-course]"); // Keep initialization scoped to the dashboard's expected markup.
   applyTheme(loadTheme());
 
   $$("[data-lesson]").forEach(input => {
