@@ -40,6 +40,11 @@ assert.match(js, /aria-valuenow/, "Progress bars must expose current values acce
 assert.match(workflow, /branches:\s*\n\s*- main/, "Pull requests targeting main must run CI");
 assert.match(readme, /localStorage/, "README must explain local browser storage");
 
+assert.equal(css.includes(String.raw`\\n`), false, "CSS must not contain literal \\n separators");
+assert.match(css, /\\.site-header h1\\{color:#edf4ff\\}/, "Header selector must be a valid CSS rule");
+assert.match(workflow, /node scripts\\/test-dashboard-runtime\\.mjs/, "CI must run runtime tests");
+assert.match(readme, /test-dashboard-runtime\\.mjs/, "README must document runtime tests");
+
 console.log("Dashboard static validation passed.");
 console.log("- Required HTML/JS element IDs: " + requiredIds.length);
 console.log("- Unique lesson checkboxes: " + lessonIds.length);
