@@ -10,3 +10,41 @@ button{font:inherit;border:0;border-radius:9px;padding:10px 15px;background:#256
 .activity-panel,.practice-panel{padding:20px}.activity-list{list-style:none;display:grid;gap:9px}.activity-list li{padding:9px 12px;background:var(--soft);border-radius:9px;font-size:.9rem}.empty-activity{color:var(--muted)}.practice-panel{display:grid;gap:12px}.practice-actions{display:flex;flex-wrap:wrap;gap:10px}#message{color:var(--green);font-weight:650;min-height:1.5em}footer{text-align:center;padding:22px;color:var(--muted);border-top:1px solid var(--line);font-size:.85rem}
 body.light-mode{color-scheme:light;--page:#f1f5f9;--panel:#fff;--soft:#eef3fa;--text:#172033;--muted:#5b6b80;--line:#d6dfeb}body.light-mode .dashboard .eyebrow{color:#1d4ed8}body.light-mode .welcome-panel{background:linear-gradient(120deg,#e1efff,#eee8ff);border-color:#c8d8f1}body.light-mode .welcome-panel p{color:#40516a}body.light-mode .goal-card{background:rgba(255,255,255,.65)}body.light-mode .progress-track{background:#dce5f0}
 @media(max-width:700px){.header-inner{align-items:flex-start;flex-direction:column}.header-tools{justify-items:start;text-align:left}.welcome-panel{grid-template-columns:1fr}.stats-grid,.course-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Accessibility QA: visible skip navigation, touch targets and focus states. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: #1d4ed8;
+  border-radius: 8px;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.lesson-list label {
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.lesson-list label:focus-within {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+.lesson-list input {
+  width: 20px;
+  height: 20px;
+}
+button {
+  min-height: 44px;
+}
+button:focus-visible,
+input:focus-visible,
+.skip-link:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
