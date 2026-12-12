@@ -28,3 +28,5 @@ jobs:
         run: node --check app.js
       - name: Validate dashboard structure and data rules
         run: node scripts/validate-dashboard.mjs
+      - name: Test dashboard runtime behavior
+        run: node scripts/test-dashboard-runtime.mjs
