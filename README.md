@@ -28,9 +28,10 @@ With Node.js 22 or later installed, run:
 node --check app.js
 node scripts/validate-dashboard.mjs
 node scripts/test-dashboard-runtime.mjs
+node scripts/test-accessibility.mjs
 ```
 
-The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization. It does not replace visual testing in real mobile browsers.
+The accessibility test suite checks WCAG AA normal-text contrast ratios and essential keyboard navigation, focus visibility, live-region and touch-target markup. The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization. It does not replace visual testing in real mobile browsers.
 
 GitHub Actions runs these checks for pushes to the dashboard fix branch and pull requests targeting `main`, the dashboard feature branch or the dashboard hardening branch.
 
