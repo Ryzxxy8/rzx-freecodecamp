@@ -40,7 +40,7 @@ function token(tokens, name, theme) {
 }
 
 const dark = readDeclarations(/:root\s*\{([^}]*)\}/s, "dark");
-const light = readDeclarations(/body\.light-mode\s*\{([^}]*)\}/s, "light");
+const light = { ...dark, ...readDeclarations(/body\.light-mode\s*\{([^}]*)\}/s, "light") };
 const surfaces = ["--page", "--panel", "--soft"];
 
 for (const surface of surfaces) {
