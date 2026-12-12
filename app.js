@@ -1,6 +1,7 @@
 "use strict";
 
 const STORAGE_KEY = "rzx-freecodecamp-dashboard-v1";
+const THEME_KEY = "rzx-freecodecamp-theme-v1";
 const COURSE_NAMES = {
   html: "HTML Fundamentals",
   css: "CSS Fundamentals",
@@ -46,6 +47,7 @@ function loadState() {
           .filter(item =>
             item &&
             typeof item === "object" &&
+            !Array.isArray(item) &&
             typeof item.title === "string" &&
             item.title.length > 0 &&
             item.title.length <= 180 &&
@@ -92,19 +94,29 @@ function dateKey(date = new Date()) {
   ].join("-");
 }
 
+function calculateStreak() {
+  let streak = 0;
+  const cursor = new Date();
+
+  if (!state.goalDates.includes(dateKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  while (state.goalDates.includes(dateKey(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+
+  return streak;
+}
+
 function updateGoal() {
   const today = dateKey();
   const done = state.goalDates.includes(today);
   $("#goalStatus").textContent = done ? "Today's goal completed ✓" : "Not completed yet";
   $("#goalButton").textContent = done ? "Goal completed" : "Complete today's goal";
   $("#goalButton").disabled = done;
-
-  let streak = 0;
-  const cursor = new Date();
-  while (state.goalDates.includes(dateKey(cursor))) {
-    streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
+  const streak = calculateStreak();
   $("#streakText").textContent =
     "Study streak: " + streak + (streak === 1 ? " day" : " days");
 }
@@ -174,69 +186,118 @@ function updateDashboard() {
   updateGoal();
 }
 
-$$("[data-lesson]").forEach(input => {
-  input.addEventListener("change", () => {
-    const id = input.dataset.lesson;
-    if (!VALID_LESSON_IDS.has(id)) return;
-
-    const title = input.parentElement.textContent.trim();
-    if (input.checked && !state.completed.includes(id)) {
-      state.completed.push(id);
-      state.activity.unshift({
-        title: COURSE_NAMES[id.split("-")[0]] + ": " + title,
-        at: new Date().toISOString()
-      });
-    } else if (!input.checked && state.completed.includes(id)) {
-      state.completed = state.completed.filter(value => value !== id);
-      state.activity.unshift({
-        title: "Reopened: " + title,
-        at: new Date().toISOString()
-      });
-    }
-
-    state.activity = state.activity.slice(0, 6);
-    saveState();
-    updateDashboard();
-  });
-});
-
-$("#goalButton").addEventListener("click", () => {
-  const today = dateKey();
-  if (!state.goalDates.includes(today)) {
-    state.goalDates.push(today);
-    state.goalDates.sort();
-    saveState();
-    updateGoal();
-  }
-});
-
-$("#themeButton").addEventListener("click", () => {
-  const lightMode = document.body.classList.toggle("light-mode");
-  $("#themeButton").textContent = lightMode ? "Switch to Dark Mode" : "Switch to Light Mode";
-  $("#themeButton").setAttribute("aria-pressed", String(lightMode));
-});
-
-$("#messageButton").addEventListener("click", () => {
-  announce("Great work! Your JavaScript is running.");
-});
-
-$("#countButton").addEventListener("click", () => {
-  $("#clickCount").textContent = String(++practiceCount);
-});
-
-$("#resetButton").addEventListener("click", () => {
-  practiceCount = 0;
-  $("#clickCount").textContent = "0";
-});
-
-function updateClock() {
-  $("#liveClock").textContent = new Date().toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit"
-  });
+function applyTheme(isLight) {
+  document.body.classList.toggle("light-mode", isLight);
+  $("#themeButton").textContent = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
+  $("#themeButton").setAttribute("aria-pressed", String(isLight));
 }
 
-updateClock();
-setInterval(updateClock, 1000);
-updateDashboard();
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === "light";
+  } catch {
+    return false;
+  }
+}
+
+function initializeDashboard() {
+  const requiredSelectors = [
+    "#liveClock", "#themeButton", "#goalButton", "#goalStatus", "#streakText",
+    "#overallPercent", "#completedLessons", "#overallProgress",
+    "#coursesInProgress", "#activityList", "#messageButton", "#countButton",
+    "#resetButton", "#clickCount", "#message"
+  ];
+  const missing = requiredSelectors.filter(selector => !$(selector));
+  const missingCourses = Object.keys(COURSE_NAMES).filter(course =>
+    !$('[data-course="' + course + '"]')
+  );
+
+  if (missing.length || missingCourses.length) {
+    announce("Dashboard could not start because required page elements are missing.");
+    return false;
+  }
+
+  $("[data-course]"); // Keep initialization scoped to the dashboard's expected markup.
+  applyTheme(loadTheme());
+
+  $$("[data-lesson]").forEach(input => {
+    input.addEventListener("change", () => {
+      const id = input.dataset.lesson;
+      if (!VALID_LESSON_IDS.has(id)) {
+        updateDashboard();
+        return;
+      }
+
+      const previousState = JSON.stringify(state);
+      const title = input.parentElement ? input.parentElement.textContent.trim() : id;
+      if (input.checked && !state.completed.includes(id)) {
+        state.completed.push(id);
+        state.activity.unshift({
+          title: COURSE_NAMES[id.split("-")[0]] + ": " + title,
+          at: new Date().toISOString()
+        });
+      } else if (!input.checked && state.completed.includes(id)) {
+        state.completed = state.completed.filter(value => value !== id);
+        state.activity.unshift({
+          title: "Reopened: " + title,
+          at: new Date().toISOString()
+        });
+      }
+
+      state.activity = state.activity.slice(0, 6);
+      if (!saveState()) state = JSON.parse(previousState);
+      updateDashboard();
+    });
+  });
+
+  $("#goalButton").addEventListener("click", () => {
+    const today = dateKey();
+    if (state.goalDates.includes(today)) return;
+
+    const previousState = JSON.stringify(state);
+    state.goalDates.push(today);
+    state.goalDates.sort();
+    if (!saveState()) state = JSON.parse(previousState);
+    updateGoal();
+  });
+
+  $("#themeButton").addEventListener("click", () => {
+    const wasLight = document.body.classList.contains("light-mode");
+    const nextLight = !wasLight;
+    applyTheme(nextLight);
+    try {
+      localStorage.setItem(THEME_KEY, nextLight ? "light" : "dark");
+    } catch {
+      applyTheme(wasLight);
+      announce("Could not save your theme preference.");
+    }
+  });
+
+  $("#messageButton").addEventListener("click", () => {
+    announce("Great work! Your JavaScript is running.");
+  });
+
+  $("#countButton").addEventListener("click", () => {
+    $("#clickCount").textContent = String(++practiceCount);
+  });
+
+  $("#resetButton").addEventListener("click", () => {
+    practiceCount = 0;
+    $("#clickCount").textContent = "0";
+  });
+
+  function updateClock() {
+    $("#liveClock").textContent = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+  updateDashboard();
+  return true;
+}
+
+if (typeof document !== "undefined") initializeDashboard();
