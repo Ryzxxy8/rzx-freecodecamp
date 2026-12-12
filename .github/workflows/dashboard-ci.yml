@@ -5,10 +5,12 @@ on:
     branches:
       - feature/learning-dashboard-2026-12
       - fix/dashboard-hardening-2026-12
+      - fix/dashboard-light-theme-contrast-2026-12
   pull_request:
     branches:
       - main
       - feature/learning-dashboard-2026-12
+      - fix/dashboard-hardening-2026-12
 
 permissions:
   contents: read
