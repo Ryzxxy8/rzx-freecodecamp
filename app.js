@@ -208,18 +208,27 @@ function initializeDashboard() {
     "#resetButton", "#clickCount", "#message"
   ];
   const missing = requiredSelectors.filter(selector => !$(selector));
-  const missingCourses = Object.keys(COURSE_NAMES).filter(course =>
-    !$('[data-course="' + course + '"]')
-  );
+  const missingCourses = Object.keys(COURSE_NAMES).filter(course => {
+    const card = $('[data-course="' + course + '"]');
+    return !card ||
+      !card.querySelector("[data-progress-label]") ||
+      !card.querySelector("[data-percent]") ||
+      !card.querySelector("[data-progress]");
+  });
+  const lessonInputs = $("[data-lesson]");
+  const lessonIds = lessonInputs.map(input => input.dataset.lesson);
+  const invalidLessons = lessonIds.length !== VALID_LESSON_IDS.size ||
+    new Set(lessonIds).size !== lessonIds.length ||
+    lessonIds.some(id => !VALID_LESSON_IDS.has(id));
 
-  if (missing.length || missingCourses.length) {
-    announce("Dashboard could not start because required page elements are missing.");
+  if (missing.length || missingCourses.length || invalidLessons) {
+    announce("Dashboard could not start because required page elements are missing or invalid.");
     return false;
   }
 
   applyTheme(loadTheme());
 
-  $$("[data-lesson]").forEach(input => {
+  lessonInputs.forEach(input => {
     input.addEventListener("change", () => {
       const id = input.dataset.lesson;
       if (!VALID_LESSON_IDS.has(id)) {
