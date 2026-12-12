@@ -38,7 +38,7 @@ assert.match(js, /VALID_LESSON_IDS/, "Progress must be limited to known lesson I
 assert.match(js, /isValidDateKey/, "Stored goal dates must be validated");
 assert.match(js, /Number\.isFinite\(Date\.parse\(item\.at\)\)/, "Activity timestamps must be validated");
 assert.match(js, /aria-valuenow/, "Progress bars must expose current values accessibly");
-assert.match(workflow, /branches:\s*\n\s*- main/, "Pull requests targeting main must run CI");
+assert.match(workflow, /pull_request:[\s\S]*?branches:\s*\n(?:\s+- .*\n)*\s+- fix\/dashboard-light-theme-contrast-2026-12\s*\n/, "Pull requests targeting the PR #3 base branch must run CI");
 assert.match(readme, /localStorage/, "README must explain local browser storage");
 assert.equal(css.includes("\\n"), false, "CSS must not contain literal \\n separators");
 assert.ok(workflow.includes("node scripts/test-dashboard-runtime.mjs"), "CI must run runtime tests");
@@ -50,3 +50,4 @@ console.log("- Required HTML/JS element IDs: " + requiredIds.length);
 console.log("- Unique lesson checkboxes: " + lessonIds.length);
 console.log("- Course cards: 4");
 console.log("- Data validation, accessibility, theme contrast and CI coverage: present");
+

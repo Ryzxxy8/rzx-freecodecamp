@@ -9,12 +9,13 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 <header class="site-header"><div class="header-inner">
   <div><p class="eyebrow">YOUR LEARNING SPACE</p><h1>RZX FreeCodeCamp</h1><p>Learn something new. Build something real.</p></div>
   <div class="header-tools"><time id="liveClock" aria-label="Current local time">Loading...</time><button id="themeButton" class="secondary" type="button" aria-pressed="false">Switch to Light Mode</button></div>
 </div></header>
-<main class="dashboard">
-  <section class="welcome-panel"><div><p class="eyebrow">LEARNING DASHBOARD</p><h2>Welcome back, learner! 👋</h2><p>Small steps every day lead to big progress.</p></div>
+<main id="mainContent" class="dashboard">
+  <section class="welcome-panel" aria-labelledby="welcomeHeading"><div><p class="eyebrow">LEARNING DASHBOARD</p><h2 id="welcomeHeading">Welcome back, learner! 👋</h2><p>Small steps every day lead to big progress.</p></div>
     <div class="goal-card"><span class="muted">DAILY LEARNING GOAL</span><strong id="goalStatus">Not completed yet</strong><button id="goalButton" type="button">Complete today's goal</button><p id="streakText" class="muted">Study streak: 0 days</p></div>
   </section>
   <section aria-labelledby="overviewHeading"><div class="section-heading"><div><p class="eyebrow">YOUR SUMMARY</p><h2 id="overviewHeading">Learning Overview</h2></div></div>
@@ -36,7 +37,7 @@
         <label><input type="checkbox" data-lesson="python-1"> Python basics and print</label><label><input type="checkbox" data-lesson="python-2"> Variables and data types</label><label><input type="checkbox" data-lesson="python-3"> Operators</label><label><input type="checkbox" data-lesson="python-4"> Conditions and loops</label><label><input type="checkbox" data-lesson="python-5"> Functions</label></div></article>
     </div>
   </section>
-  <section class="activity-panel" aria-labelledby="activityHeading"><div class="section-heading"><div><p class="eyebrow">RECENT UPDATES</p><h2 id="activityHeading">Learning Activity</h2></div></div><ul id="activityList" class="activity-list" aria-live="polite"><li class="empty-activity">Your completed lessons will appear here.</li></ul></section>
+  <section class="activity-panel" aria-labelledby="activityHeading"><div class="section-heading"><div><p class="eyebrow">RECENT UPDATES</p><h2 id="activityHeading">Learning Activity</h2></div></div><ul id="activityList" class="activity-list" aria-live="polite" aria-relevant="additions text"><li class="empty-activity">Your completed lessons will appear here.</li></ul></section>
   <section class="practice-panel" aria-labelledby="practiceHeading"><p class="eyebrow">JAVASCRIPT PLAYGROUND</p><h2 id="practiceHeading">Practice Zone</h2><p>Try the buttons to practise JavaScript events.</p><div class="practice-actions"><button id="messageButton" type="button">Show Message</button><button id="countButton" type="button">Practice Click</button><button id="resetButton" class="secondary" type="button">Reset Counter</button></div><p id="message" aria-live="polite"></p><p>Practice clicks: <strong id="clickCount" aria-live="polite">0</strong></p></section>
 </main><footer><p>&copy; 2026 RZX FreeCodeCamp. Keep learning, keep creating.</p></footer>
 </body></html>

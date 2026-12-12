@@ -10,6 +10,7 @@ A responsive learning dashboard built with HTML, CSS and vanilla JavaScript.
 - Recent lesson activity
 - Dark/light theme toggle, live clock and JavaScript practice counter
 - Browser-local progress persistence with input validation
+- Skip navigation, visible keyboard focus and mobile-friendly touch targets
 
 ## Run locally
 Open `index.html` in a modern browser. No build step or backend is required.
@@ -28,14 +29,19 @@ With Node.js 22 or later installed, run:
 node --check app.js
 node scripts/validate-dashboard.mjs
 node scripts/test-dashboard-runtime.mjs
+node scripts/test-accessibility.mjs
 ```
 
-The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization. It does not replace visual testing in real mobile browsers.
+The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization.
 
-GitHub Actions runs these checks for pushes to the dashboard fix branch and pull requests targeting `main`, the dashboard feature branch or the dashboard hardening branch.
+The accessibility test suite reads the dark- and light-theme color tokens from CSS, calculates WCAG AA normal-text contrast for configured text/surface pairs, and checks skip-link visibility, focus styles, live-region markup and minimum touch-target dimensions. These are source-level checks; they do not replace a full assistive-technology audit or real-browser keyboard testing. Real mobile-browser testing is still recommended.
+
+GitHub Actions runs syntax, dashboard validation, runtime and accessibility checks on pushes to the dashboard branches and on pull requests targeting the configured dashboard branches, including `main`.
 
 ## Branches
 - Feature base: `feature/learning-dashboard-2026-12`
-- Fix branch: `fix/dashboard-hardening-2026-12`
+- Hardening branch: `fix/dashboard-hardening-2026-12`
+- Light-theme contrast branch: `fix/dashboard-light-theme-contrast-2026-12`
+- Accessibility QA branch: `feature/accessibility-wcag-qa-2026-12`
 
-This work is isolated from `main` and has not been merged or deployed.
+The Accessibility QA branch is based on `fix/dashboard-light-theme-contrast-2026-12`. It is separate from `main` and has not been merged or deployed.
