@@ -6,10 +6,10 @@ const css = readFileSync("style.css", "utf8");
 
 function readColorTokens(selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const rule = css.match(new RegExp("(?:^|\\})\\s*" + escaped + "\\s*\\{([^}]*)\\}", "s"));
+  const rule = css.match(new RegExp("(?:^|\\})\s*" + escaped + "\s*\\{([^}]*)\\}", "s"));
   assert.ok(rule, "Missing CSS color-token block: " + selector);
   return Object.fromEntries(
-    [...rule[1].matchAll(/(--[a-z-]+)\\s*:\\s*(#[0-9a-f]{6})/gi)]
+    [...rule[1].matchAll(/(--[a-z-]+)\s*:\s*(#[0-9a-f]{6})/gi)]
       .map(([, name, value]) => [name, value])
   );
 }
@@ -79,7 +79,7 @@ for (const surface of surfaces) {
     requireToken(light, surface, "Light")
   );
 }
-const lightEyebrow = css.match(/body\\.light-mode \\.dashboard \\.eyebrow\\s*\\{[^}]*color\\s*:\\s*(#[0-9a-f]{6})/i);
+const lightEyebrow = css.match(/body\.light-mode \.dashboard \.eyebrow\s*\\{[^}]*color\s*:\s*(#[0-9a-f]{6})/i);
 assert.ok(lightEyebrow, "Light-theme dashboard eyebrow color must be declared in CSS");
 for (const surface of surfaces) {
   checkPair(
@@ -90,10 +90,10 @@ for (const surface of surfaces) {
 }
 
 assert.match(html, /class="skip-link" href="#mainContent"/, "Skip link must target main content");
-assert.match(css, /\\.skip-link:focus\\s*\\{[^}]*transform:\\s*translateY\\(0\\)/s, "Skip link must become visible on focus");
-assert.match(css, /\\.lesson-list label\\s*\\{[^}]*min-height:\\s*44px/s, "Lesson labels need a 44px minimum target");
-assert.match(css, /\\.lesson-list input\\s*\\{[^}]*width:\\s*20px/s, "Checkboxes need a 20px width");
-assert.match(css, /button\\s*\\{[^}]*min-height:\\s*44px/s, "Buttons need a 44px minimum target");
+assert.match(css, /\.skip-link:focus\s*\\{[^}]*transform:\s*translateY\\(0\\)/s, "Skip link must become visible on focus");
+assert.match(css, /\.lesson-list label\s*\\{[^}]*min-height:\s*44px/s, "Lesson labels need a 44px minimum target");
+assert.match(css, /\.lesson-list input\s*\\{[^}]*width:\s*20px/s, "Checkboxes need a 20px width");
+assert.match(css, /button\s*\\{[^}]*min-height:\s*44px/s, "Buttons need a 44px minimum target");
 assert.match(css, /:focus-visible/, "Visible keyboard focus styles must be present");
 assert.match(html, /aria-labelledby="welcomeHeading"/, "Welcome section needs an accessible name");
 assert.match(html, /aria-live="polite"/, "Dynamic updates need a polite live region");
