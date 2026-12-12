@@ -215,7 +215,7 @@ function initializeDashboard() {
       !card.querySelector("[data-percent]") ||
       !card.querySelector("[data-progress]");
   });
-  const lessonInputs = $("[data-lesson]");
+  const lessonInputs = $$("[data-lesson]");
   const lessonIds = lessonInputs.map(input => input.dataset.lesson);
   const invalidLessons = lessonIds.length !== VALID_LESSON_IDS.size ||
     new Set(lessonIds).size !== lessonIds.length ||
