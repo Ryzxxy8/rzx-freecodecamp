@@ -32,7 +32,7 @@ node scripts/test-dashboard-runtime.mjs
 
 The runtime test suite uses a lightweight DOM harness to check stored-data validation, lesson interactions, LocalStorage failure rollback, theme persistence, daily goals and safe initialization. It does not replace visual testing in real mobile browsers.
 
-GitHub Actions runs these checks for pushes to the dashboard fix branch and pull requests targeting `main` or the dashboard feature branch.
+GitHub Actions runs these checks for pushes to the dashboard fix branch and pull requests targeting `main`, the dashboard feature branch or the dashboard hardening branch.
 
 ## Branches
 - Feature base: `feature/learning-dashboard-2026-12`
